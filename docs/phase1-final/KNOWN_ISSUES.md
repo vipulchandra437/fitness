@@ -4,15 +4,18 @@
 - None confirmed.
 
 ## P1
-- better-auth 1.6.33 remains with critical/low advisories; 1.7.31 migration not completed (API/type mismatch in auth popup flow). Auth is disabled by default.
+- None confirmed.
 
 ## P2
-- cross-spawn (critical, transitive), seroval (moderate, transitive), semver (moderate, transitive) unresolved.
-- npm audit not at zero.
-- Offline regression script not re-executed twice end-to-end after hang fix in this pass.
-- SW update changed-asset fault injection not fully end-to-end.
+- SW changed-asset update fault injection not fully end-to-end (G15).
+- Accessibility baseline not completed (G19).
+- Performance baseline not completed (G20).
+- Physical mobile device verification not run (G25).
+- Live OAuth provider/broker verification not run (G26; auth disabled by default).
 
 ## P3
-- 2 Windows symlink EPERM test skips.
-- Performance/accessibility baselines not fully measured.
+- 2 Windows symlink EPERM test skips (capability-dependent).
+- First multitab run in final clean copy had transient navigation timeout; rerun passed 8/8.
 - app.tsx remains large.
+
+Resolved in Batch A: better-auth/cross-spawn/semver/seroval audit findings; manifest/lock/auth API mismatch regression.

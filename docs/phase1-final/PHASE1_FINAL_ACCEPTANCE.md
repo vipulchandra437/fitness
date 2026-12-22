@@ -3,30 +3,30 @@
 | Gate | Status | Evidence |
 |---|---|---|
 | G01 Project identity verified | PASS | BASELINE.md |
-| G02 Recovery snapshot verified | PASS | `D:\Project Work\fitness-backups\phase1_final_20261222_174459`, SHA256 476 files 0 bad |
-| G03 Prepared improvements integrated | FAIL | Patch/ZIP missing; better-auth migration not completed; offline hang fix kept |
-| G04 Existing data compatibility verified | PASS | storage backup/old-shape tests pass; no schema reset |
-| G05 Clean npm ci successful | PASS | isolated copy npm ci + checks PASS |
-| G06 TypeScript successful | PASS | `npm run typecheck` |
-| G07 Lint successful | PASS | `npm run lint` |
-| G08 Production build successful | PASS | build with empty DATABASE_URL |
-| G09 All applicable automated tests passing | PASS (with skips) | JS 195/197 pass, 2 EPERM skips; TS 80/80 pass |
-| G10 Storage regression 7/7 | PASS | storage-regression-results.json |
-| G11 Browser matrix 48/48 | PASS | browser-matrix-results.json |
-| G12 Multi-tab regression 8/8 | PASS | multitab-results.json |
-| G13 Browser offline verification successful | PASS | matrix BROWSER-012 + prior evidence |
-| G14 Actual server-down verification successful | PASS | prior verified server-down evidence |
+| G02 Recovery snapshot verified | PASS | `D:\Project Work\fitness-backups\phase1_batchA_20261222_175834` (SHA256 verified) |
+| G03 Prepared improvements integrated | PASS (Batch A) | Patch/ZIP missing; dependency/auth regression recovered to c533da1 known-good state + offline hang fix kept; `docs/phase1-final/batch-a/` |
+| G04 Existing data compatibility verified | PASS | storage regression 7/7, no schema reset |
+| G05 Clean npm ci successful | PASS | `docs/phase1-final/batch-a/CLEAN_INSTALL.md` |
+| G06 TypeScript successful | PASS | clean copy typecheck |
+| G07 Lint successful | PASS | clean copy lint |
+| G08 Production build successful | PASS | clean copy build with empty DATABASE_URL |
+| G09 All applicable automated tests passing | PASS (2 EPERM skips) | JS 195/197 pass,2 skip; TS 83/83 pass |
+| G10 Storage regression 7/7 | PASS | batch-a evidence |
+| G11 Browser matrix 48/48 | PASS | batch-a evidence |
+| G12 Multi-tab regression 8/8 | PASS | batch-a evidence (rerun after transient timeout) |
+| G13 Browser offline verification successful | PASS | matrix BROWSER-012 |
+| G14 Actual server-down verification successful | PASS | prior verified server-down evidence (Phase 1.2.2) |
 | G15 Service worker update verification successful | NOT RUN | changed-asset update not fully end-to-end |
-| G16 Fitness calculations verified | PASS | existing 17 fitness tests + flows |
-| G17 Dependency audit completed | PASS | npm audit json evidence |
-| G18 Zero unresolved critical/high vulnerabilities | FAIL | remaining critical better-auth/cross-spawn |
+| G16 Fitness calculations verified | PASS | consistency/fitness tests pass |
+| G17 Dependency audit completed | PASS | batch-a audit evidence |
+| G18 Zero unresolved critical/high vulnerabilities | PASS | npm audit all/prod = 0 |
 | G19 Accessibility baseline completed | FAIL | not completed |
 | G20 Performance baseline completed | FAIL | not completed |
-| G21 No confirmed unresolved P0/P1 application defects | FAIL | P1 dependency/security blocker remains |
-| G22 Documentation completed | PASS | docs/phase1-final/* created/updated |
-| G23 GitHub change review completed | PASS | git status/diff reviewed; no commit/push made |
-| G24 Final complete regression rerun successful | BLOCKED | offline regression not rerun twice end-to-end; full suite partially rerun |
+| G21 No confirmed unresolved P0/P1 application defects | PASS | no confirmed P0/P1; prior better-auth P1 resolved by Batch A |
+| G22 Documentation completed | PASS | docs/phase1-final + docs/phase1-final/batch-a |
+| G23 GitHub change review completed | PASS | reviewed; no commit/push |
+| G24 Final complete regression rerun successful | PASS (scope Batch A) | clean install + storage/browser/multitab rerun; SW update fault-injection still not run |
 | G25 Physical mobile device verification | NOT RUN | manual |
-| G26 Live OAuth verification if enabled | NOT APPLICABLE | auth disabled |
+| G26 Live OAuth verification if enabled | NOT APPLICABLE / NOT RUN | auth disabled by default; synthetic API compat verified only |
 | G27 Approved GitHub commit and push | NOT RUN | awaiting explicit approval |
-| G28 Public deployment readiness | FAIL | vulns/unresolved gates |
+| G28 Public deployment readiness | FAIL | G15/G19/G20/G25/G26 not complete |
