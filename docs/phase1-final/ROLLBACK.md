@@ -1,19 +1,11 @@
-﻿# Rollback (Phase 1 Final)
+﻿# Rollback
 
-## Recovery snapshot
-- `C:\Users\ranav\Project Work\fitness-backups\phase1_final_20261222_170012`
-- Manifest: `SHA256SUMS.txt` (476 files, verified)
+- Snapshot: `D:\Project Work\fitness-backups\phase1_final_20261222_174459`
+- SHA256: `D:\Project Work\fitness-backups\phase1_final_20261222_174459\SHA256SUMS.txt` (476 files, verified)
 
-## Git rollback (no history rewrite)
-- Review changes: `git diff --stat`
-- Revert specific file: `git restore --source 4d5e1b0 -- <path>`
-- Do not use `git reset --hard` or force push.
+## Restore working tree (manual)
+1. Copy files from snapshot back to `D:\Project Work\my fitness app` (exclude .git unless intended).
+2. Run `npm ci` (or `npm install`).
+3. Verify with `npm run typecheck; npm test; $env:DATABASE_URL=''; npm run build`.
 
-## Dependency rollback
-Restore package.json/package-lock.json from snapshot or commit `4d5e1b0`, then:
-```powershell
-npm ci
-npm run typecheck
-npm test
-$env:DATABASE_URL=''; npm run build
-```
+Do not use `git reset --hard` / force push.

@@ -4,17 +4,15 @@
 - None confirmed.
 
 ## P1
-- None confirmed.
+- better-auth 1.6.33 remains with critical/low advisories; 1.7.31 migration not completed (API/type mismatch in auth popup flow). Auth is disabled by default.
 
 ## P2
-- OFFLINE-009/012 not fully fault-injected end-to-end (SW update with changed assets / missing-cached-asset recovery). Core offline reload/save/persist verified.
-- Performance baseline not measured with 100/500/1000 synthetic sessions in this pass.
-- Accessibility baseline not fully audited (no automated axe/real screen-reader pass).
-- Clean isolated `npm ci` verification copy not executed in this pass.
-- `app.tsx` remains large (maintainability debt).
+- cross-spawn (critical, transitive), seroval (moderate, transitive), semver (moderate, transitive) unresolved.
+- npm audit not at zero.
+- Offline regression script not re-executed twice end-to-end after hang fix in this pass.
+- SW update changed-asset fault injection not fully end-to-end.
 
 ## P3
-- 2 Windows symlink EPERM capability skips in JS tests.
-- Browser background timer notifications not guaranteed.
-- Physical mobile device verification not performed.
-- Live OAuth provider verification not performed (auth currently disabled by product setting; API migration compile-checked).
+- 2 Windows symlink EPERM test skips.
+- Performance/accessibility baselines not fully measured.
+- app.tsx remains large.
