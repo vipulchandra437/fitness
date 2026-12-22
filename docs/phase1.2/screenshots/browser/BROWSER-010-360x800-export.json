@@ -1,0 +1,86 @@
+{
+  "version": 1,
+  "exportedAt": "2026-12-21T17:00:55.833Z",
+  "data": {
+    "sessions": [
+      {
+        "id": "e1",
+        "date": "2026-12-18T04:30:00.000Z",
+        "kind": "workout",
+        "title": "Exported",
+        "exercises": [
+          {
+            "exerciseId": "goblet-squat",
+            "sets": [
+              {
+                "id": "s1",
+                "type": "working",
+                "weight": 30,
+                "reps": 8
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "measurements": [
+      {
+        "id": "m1",
+        "date": "2026-12-18",
+        "weight": 80
+      }
+    ],
+    "plan": {
+      "goal": "general",
+      "level": "beginner",
+      "equipment": [
+        "bodyweight",
+        "dumbbells"
+      ],
+      "daysPerWeek": 3,
+      "minutes": 45,
+      "days": [
+        {
+          "name": "Legs",
+          "rest": false,
+          "exerciseIds": [
+            "goblet-squat",
+            "dumbbell-rdl",
+            "walking-lunge"
+          ]
+        },
+        {
+          "name": "Push",
+          "rest": false,
+          "exerciseIds": [
+            "dumbbell-bench",
+            "push-up",
+            "dumbbell-shoulder-press"
+          ]
+        },
+        {
+          "name": "Pull",
+          "rest": false,
+          "exerciseIds": [
+            "one-arm-dumbbell-row",
+            "biceps-curl",
+            "plank"
+          ]
+        },
+        {
+          "name": "Rest",
+          "rest": true,
+          "exerciseIds": []
+        }
+      ]
+    },
+    "settings": {
+      "unit": "kg",
+      "weeklyGoal": 4,
+      "restSeconds": 90
+    },
+    "seenBadges": [
+      "first"
+    ]
+  }
+}

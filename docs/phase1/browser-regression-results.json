@@ -1,0 +1,115 @@
+{
+  "total": 17,
+  "pass": 16,
+  "fail": 1,
+  "blocked": 0,
+  "results": [
+    {
+      "id": "BROWSER-001",
+      "viewport": "360x800",
+      "status": "PASS",
+      "detail": "loaded, 5 tabs navigable, no overflow"
+    },
+    {
+      "id": "BROWSER-001",
+      "viewport": "390x844",
+      "status": "PASS",
+      "detail": "loaded, 5 tabs navigable, no overflow"
+    },
+    {
+      "id": "BROWSER-001",
+      "viewport": "768x1024",
+      "status": "PASS",
+      "detail": "loaded, 5 tabs navigable, no overflow"
+    },
+    {
+      "id": "BROWSER-001",
+      "viewport": "1366x768",
+      "status": "PASS",
+      "detail": "loaded, 5 tabs navigable, no overflow"
+    },
+    {
+      "id": "BROWSER-002",
+      "viewport": "390x844",
+      "status": "PASS",
+      "detail": "plan saved (4 days, 15 exercises) and persisted after refresh"
+    },
+    {
+      "id": "BROWSER-003",
+      "viewport": "390x844",
+      "status": "PASS",
+      "detail": "unsafe plan blocked with feedback; no plan saved"
+    },
+    {
+      "id": "BROWSER-004",
+      "viewport": "390x844",
+      "status": "PASS",
+      "detail": "empty=0, frac=0, warmup=0, errorShown=true"
+    },
+    {
+      "id": "BROWSER-005",
+      "viewport": "390x844",
+      "status": "PASS",
+      "detail": "weight=62.5 reps1=8 reps2=7 type2=warmup"
+    },
+    {
+      "id": "BROWSER-006",
+      "viewport": "390x844",
+      "status": "PASS",
+      "detail": "reload=40/10 reopen=40 historyPreserved=true"
+    },
+    {
+      "id": "BROWSER-007",
+      "viewport": "390x844",
+      "status": "PASS",
+      "detail": "t1=85 t2=115 afterReload=111 skippedGone=true"
+    },
+    {
+      "id": "BROWSER-008",
+      "viewport": "390x844",
+      "status": "PASS",
+      "detail": "sessions=1 draftGone=true"
+    },
+    {
+      "id": "BROWSER-009",
+      "viewport": "390x844",
+      "status": "PASS",
+      "detail": "placeholder=110.2 input=110.2 savedKg=49.99"
+    },
+    {
+      "id": "BROWSER-010",
+      "viewport": "390x844",
+      "status": "PASS",
+      "detail": "restore=true invalidImportsPreserved=true"
+    },
+    {
+      "id": "BROWSER-011",
+      "viewport": "390x844",
+      "status": "PASS",
+      "detail": "csv has local dates 2026-12-21/2026-12-20=true"
+    },
+    {
+      "id": "BROWSER-012",
+      "viewport": "390x844",
+      "status": "FAIL",
+      "detail": "sw={\"supported\":true,\"controlled\":true,\"scope\":\"http://127.0.0.1:4173/\",\"active\":true} offline reload did not render app"
+    },
+    {
+      "id": "BROWSER-005/008",
+      "viewport": "360x800",
+      "status": "PASS",
+      "detail": "draft=true completed=true"
+    },
+    {
+      "id": "BROWSER-005/008",
+      "viewport": "1366x768",
+      "status": "PASS",
+      "detail": "draft=true completed=true"
+    }
+  ],
+  "logs": {
+    "consoleErrors": [],
+    "pageErrors": [],
+    "requestFails": []
+  }
+}
