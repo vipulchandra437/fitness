@@ -1,7 +1,7 @@
 {
   "total": 17,
-  "pass": 16,
-  "fail": 1,
+  "pass": 17,
+  "fail": 0,
   "blocked": 0,
   "results": [
     {
@@ -62,7 +62,7 @@
       "id": "BROWSER-007",
       "viewport": "390x844",
       "status": "PASS",
-      "detail": "t1=85 t2=115 afterReload=111 skippedGone=true"
+      "detail": "t1=85 t2=115 afterReload=112 skippedGone=true"
     },
     {
       "id": "BROWSER-008",
@@ -91,8 +91,8 @@
     {
       "id": "BROWSER-012",
       "viewport": "390x844",
-      "status": "FAIL",
-      "detail": "sw={\"supported\":true,\"controlled\":true,\"scope\":\"http://127.0.0.1:4173/\",\"active\":true} offline reload did not render app"
+      "status": "PASS",
+      "detail": "sw={\"supported\":true,\"controlled\":true,\"scope\":\"http://127.0.0.1:4173/\",\"active\":true} offlineLoaded=true savedOffline=true persistedAfterReload=true"
     },
     {
       "id": "BROWSER-005/008",

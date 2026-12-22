@@ -1,0 +1,62 @@
+{
+  "total": 11,
+  "pass": 11,
+  "fail": 0,
+  "results": [
+    {
+      "id": "OFFLINE-009-A-CONTROLLED",
+      "status": "PASS",
+      "detail": "controlled=true hasAppCache=true keys=[\"consistency-shell-v3\"]"
+    },
+    {
+      "id": "OFFLINE-009-B-ACTIVATED",
+      "status": "PASS",
+      "detail": "controlled=true hasV4=true hasV3=false keys=[\"unrelated-test-cache\",\"consistency-shell-v4\"]"
+    },
+    {
+      "id": "OFFLINE-009-C-ASSETS",
+      "status": "PASS",
+      "detail": "asset=app-vB.js htmlHasVB=true"
+    },
+    {
+      "id": "OFFLINE-009-D-DATA",
+      "status": "PASS",
+      "detail": "draft/session/measurement/settings preserved=true"
+    },
+    {
+      "id": "OFFLINE-011-UNRELATED",
+      "status": "PASS",
+      "detail": "unrelated cache body=keep-me"
+    },
+    {
+      "id": "OFFLINE-009-E-OFFLINE",
+      "status": "PASS",
+      "detail": "offline reopen after update rendered=true asset=app-vB.js"
+    },
+    {
+      "id": "OFFLINE-012-MISSING",
+      "status": "PASS",
+      "detail": "missing asset response={\"status\":503,\"ok\":false,\"text\":\"Offline. Open Consistency once online to\"}"
+    },
+    {
+      "id": "OFFLINE-012-RECOVER",
+      "status": "PASS",
+      "detail": "recovery fetch={\"status\":200,\"ok\":true}"
+    },
+    {
+      "id": "OFFLINE-012-NO-DATA-LOSS",
+      "status": "PASS",
+      "detail": "data integrity preserved on original context=true"
+    },
+    {
+      "id": "OFFLINE-INTERRUPTED-PRECACHE",
+      "status": "PASS",
+      "detail": "after bad precache keys=[\"unrelated-test-cache\",\"consistency-shell-v4\",\"consistency-shell-v5\"] appStillWorks=true v4=true v5=true (v5 orphan cache harmless; install failed so v4 preserved)"
+    },
+    {
+      "id": "OFFLINE-MULTITAB-UPDATE",
+      "status": "PASS",
+      "detail": "keys=[\"unrelated-test-cache\",\"consistency-shell-v5\"] p1=app-vC.js p2=app-vC.js dataOk=true"
+    }
+  ]
+}

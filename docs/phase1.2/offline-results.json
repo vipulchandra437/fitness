@@ -1,6 +1,6 @@
 {
-  "total": 8,
-  "pass": 8,
+  "total": 9,
+  "pass": 9,
   "fail": 0,
   "results": [
     {
@@ -22,6 +22,11 @@
       "id": "OFFLINE-M1-PERSIST",
       "status": "PASS",
       "detail": "persisted after offline reload=true"
+    },
+    {
+      "id": "OFFLINE-M2-SERVER-DOWN",
+      "status": "PASS",
+      "detail": "server unavailable confirmed=true"
     },
     {
       "id": "OFFLINE-M2-RELOAD",

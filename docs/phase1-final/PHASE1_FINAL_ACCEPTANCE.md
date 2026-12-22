@@ -1,4 +1,4 @@
-﻿# Phase 1 Final Acceptance
+# Phase 1 Final Acceptance
 
 | Gate | Status | Evidence |
 |---|---|---|
@@ -14,9 +14,9 @@
 | G10 Storage regression 7/7 | PASS | batch-a evidence |
 | G11 Browser matrix 48/48 | PASS | batch-a evidence |
 | G12 Multi-tab regression 8/8 | PASS | batch-a evidence (rerun after transient timeout) |
-| G13 Browser offline verification successful | PASS | matrix BROWSER-012 |
-| G14 Actual server-down verification successful | PASS | prior verified server-down evidence (Phase 1.2.2) |
-| G15 Service worker update verification successful | NOT RUN | changed-asset update not fully end-to-end |
+| G13 Browser offline verification successful | PASS | matrix BROWSER-012 + batch-b offline-run1/2 |
+| G14 Actual server-down verification successful | PASS | batch-b offline-run1/2 (server stopped, unavailable confirmed) |
+| G15 Service worker update verification successful | PASS | batch-b worker-update-results.json (OFFLINE-009/011/012 + interrupted update) |
 | G16 Fitness calculations verified | PASS | consistency/fitness tests pass |
 | G17 Dependency audit completed | PASS | batch-a audit evidence |
 | G18 Zero unresolved critical/high vulnerabilities | PASS | npm audit all/prod = 0 |
@@ -25,7 +25,7 @@
 | G21 No confirmed unresolved P0/P1 application defects | PASS | no confirmed P0/P1; prior better-auth P1 resolved by Batch A |
 | G22 Documentation completed | PASS | docs/phase1-final + docs/phase1-final/batch-a |
 | G23 GitHub change review completed | PASS | reviewed; no commit/push |
-| G24 Final complete regression rerun successful | PASS (scope Batch A) | clean install + storage/browser/multitab rerun; SW update fault-injection still not run |
+| G24 Final complete regression rerun successful | PASS (Batch B scope) | typecheck/lint/test/build + storage/browser/browser-matrix/offline x2/worker-update/multitab x3 |
 | G25 Physical mobile device verification | NOT RUN | manual |
 | G26 Live OAuth verification if enabled | NOT APPLICABLE / NOT RUN | auth disabled by default; synthetic API compat verified only |
 | G27 Approved GitHub commit and push | NOT RUN | awaiting explicit approval |

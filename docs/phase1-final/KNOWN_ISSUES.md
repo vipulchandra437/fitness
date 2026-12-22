@@ -1,4 +1,4 @@
-﻿# Known Issues (Phase 1 Final)
+# Known Issues (Phase 1 Final)
 
 ## P0
 - None confirmed.
@@ -7,7 +7,7 @@
 - None confirmed.
 
 ## P2
-- SW changed-asset update fault injection not fully end-to-end (G15).
+- (resolved) SW update fault injection covered by Batch B; install now fails on precache error to preserve last usable cache.
 - Accessibility baseline not completed (G19).
 - Performance baseline not completed (G20).
 - Physical mobile device verification not run (G25).
@@ -15,7 +15,7 @@
 
 ## P3
 - 2 Windows symlink EPERM test skips (capability-dependent).
-- First multitab run in final clean copy had transient navigation timeout; rerun passed 8/8.
+- Transient MULTITAB-004 navigation timeout observed once in Batch A; not reproduced in Batch B (3/3 runs pass).
 - app.tsx remains large.
 
 Resolved in Batch A: better-auth/cross-spawn/semver/seroval audit findings; manifest/lock/auth API mismatch regression.

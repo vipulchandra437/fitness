@@ -1,0 +1,512 @@
+{
+  "total": 48,
+  "pass": 48,
+  "fail": 0,
+  "blocked": 0,
+  "results": [
+    {
+      "id": "BROWSER-001",
+      "viewport": "360x800",
+      "status": "PASS",
+      "detail": "loaded, 5 tabs navigable, no overflow",
+      "assertions": [
+        "renders",
+        "5 tabs",
+        "no overflow"
+      ]
+    },
+    {
+      "id": "BROWSER-002",
+      "viewport": "360x800",
+      "status": "PASS",
+      "detail": "plan saved 15 exercises persisted",
+      "assertions": [
+        "plan saved",
+        "equipment respected",
+        "persisted"
+      ]
+    },
+    {
+      "id": "BROWSER-003",
+      "viewport": "360x800",
+      "status": "PASS",
+      "detail": "blocked with feedback",
+      "assertions": [
+        "restricted equipment",
+        "no unsafe fallback"
+      ]
+    },
+    {
+      "id": "BROWSER-004",
+      "viewport": "360x800",
+      "status": "PASS",
+      "detail": "empty=0 frac=0 warmup=0 error=true",
+      "assertions": [
+        "empty blocked",
+        "fractional blocked",
+        "warmup-only blocked"
+      ]
+    },
+    {
+      "id": "BROWSER-005",
+      "viewport": "360x800",
+      "status": "PASS",
+      "detail": "w=62.5 r1=8 r2=7 t2=warmup",
+      "assertions": [
+        "draft values preserved after tab nav"
+      ]
+    },
+    {
+      "id": "BROWSER-006",
+      "viewport": "360x800",
+      "status": "PASS",
+      "detail": "reload=40 reopen=40 hist=true",
+      "assertions": [
+        "reload recovery",
+        "reopen recovery",
+        "history preserved"
+      ]
+    },
+    {
+      "id": "BROWSER-007",
+      "viewport": "360x800",
+      "status": "PASS",
+      "detail": "t1=85 t2=115 t3=111 visible=true gone=true",
+      "assertions": [
+        "countdown",
+        "+30s",
+        "reload restore",
+        "skip"
+      ]
+    },
+    {
+      "id": "BROWSER-008",
+      "viewport": "360x800",
+      "status": "PASS",
+      "detail": "sessions=1 draftGone=true finishVisible=false",
+      "assertions": [
+        "saved once",
+        "draft cleared",
+        "no double submit"
+      ]
+    },
+    {
+      "id": "BROWSER-009",
+      "viewport": "360x800",
+      "status": "PASS",
+      "detail": "placeholder=110.2 input=110.2 savedKg=49.99",
+      "assertions": [
+        "lb display",
+        "canonical kg saved"
+      ]
+    },
+    {
+      "id": "BROWSER-010",
+      "viewport": "360x800",
+      "status": "PASS",
+      "detail": "restore=true badPreserved=true",
+      "assertions": [
+        "export/import roundtrip",
+        "invalid backup rejected"
+      ]
+    },
+    {
+      "id": "BROWSER-011",
+      "viewport": "360x800",
+      "status": "PASS",
+      "detail": "localDates=true",
+      "assertions": [
+        "IST local dates in export"
+      ]
+    },
+    {
+      "id": "BROWSER-012",
+      "viewport": "360x800",
+      "status": "PASS",
+      "detail": "controlled=true offlineLoaded=true saved=true persisted=true",
+      "assertions": [
+        "offline reload",
+        "offline save",
+        "persisted"
+      ]
+    },
+    {
+      "id": "BROWSER-001",
+      "viewport": "390x844",
+      "status": "PASS",
+      "detail": "loaded, 5 tabs navigable, no overflow",
+      "assertions": [
+        "renders",
+        "5 tabs",
+        "no overflow"
+      ]
+    },
+    {
+      "id": "BROWSER-002",
+      "viewport": "390x844",
+      "status": "PASS",
+      "detail": "plan saved 15 exercises persisted",
+      "assertions": [
+        "plan saved",
+        "equipment respected",
+        "persisted"
+      ]
+    },
+    {
+      "id": "BROWSER-003",
+      "viewport": "390x844",
+      "status": "PASS",
+      "detail": "blocked with feedback",
+      "assertions": [
+        "restricted equipment",
+        "no unsafe fallback"
+      ]
+    },
+    {
+      "id": "BROWSER-004",
+      "viewport": "390x844",
+      "status": "PASS",
+      "detail": "empty=0 frac=0 warmup=0 error=true",
+      "assertions": [
+        "empty blocked",
+        "fractional blocked",
+        "warmup-only blocked"
+      ]
+    },
+    {
+      "id": "BROWSER-005",
+      "viewport": "390x844",
+      "status": "PASS",
+      "detail": "w=62.5 r1=8 r2=7 t2=warmup",
+      "assertions": [
+        "draft values preserved after tab nav"
+      ]
+    },
+    {
+      "id": "BROWSER-006",
+      "viewport": "390x844",
+      "status": "PASS",
+      "detail": "reload=40 reopen=40 hist=true",
+      "assertions": [
+        "reload recovery",
+        "reopen recovery",
+        "history preserved"
+      ]
+    },
+    {
+      "id": "BROWSER-007",
+      "viewport": "390x844",
+      "status": "PASS",
+      "detail": "t1=85 t2=115 t3=112 visible=true gone=true",
+      "assertions": [
+        "countdown",
+        "+30s",
+        "reload restore",
+        "skip"
+      ]
+    },
+    {
+      "id": "BROWSER-008",
+      "viewport": "390x844",
+      "status": "PASS",
+      "detail": "sessions=1 draftGone=true finishVisible=false",
+      "assertions": [
+        "saved once",
+        "draft cleared",
+        "no double submit"
+      ]
+    },
+    {
+      "id": "BROWSER-009",
+      "viewport": "390x844",
+      "status": "PASS",
+      "detail": "placeholder=110.2 input=110.2 savedKg=49.99",
+      "assertions": [
+        "lb display",
+        "canonical kg saved"
+      ]
+    },
+    {
+      "id": "BROWSER-010",
+      "viewport": "390x844",
+      "status": "PASS",
+      "detail": "restore=true badPreserved=true",
+      "assertions": [
+        "export/import roundtrip",
+        "invalid backup rejected"
+      ]
+    },
+    {
+      "id": "BROWSER-011",
+      "viewport": "390x844",
+      "status": "PASS",
+      "detail": "localDates=true",
+      "assertions": [
+        "IST local dates in export"
+      ]
+    },
+    {
+      "id": "BROWSER-012",
+      "viewport": "390x844",
+      "status": "PASS",
+      "detail": "controlled=true offlineLoaded=true saved=true persisted=true",
+      "assertions": [
+        "offline reload",
+        "offline save",
+        "persisted"
+      ]
+    },
+    {
+      "id": "BROWSER-001",
+      "viewport": "768x1024",
+      "status": "PASS",
+      "detail": "loaded, 5 tabs navigable, no overflow",
+      "assertions": [
+        "renders",
+        "5 tabs",
+        "no overflow"
+      ]
+    },
+    {
+      "id": "BROWSER-002",
+      "viewport": "768x1024",
+      "status": "PASS",
+      "detail": "plan saved 15 exercises persisted",
+      "assertions": [
+        "plan saved",
+        "equipment respected",
+        "persisted"
+      ]
+    },
+    {
+      "id": "BROWSER-003",
+      "viewport": "768x1024",
+      "status": "PASS",
+      "detail": "blocked with feedback",
+      "assertions": [
+        "restricted equipment",
+        "no unsafe fallback"
+      ]
+    },
+    {
+      "id": "BROWSER-004",
+      "viewport": "768x1024",
+      "status": "PASS",
+      "detail": "empty=0 frac=0 warmup=0 error=true",
+      "assertions": [
+        "empty blocked",
+        "fractional blocked",
+        "warmup-only blocked"
+      ]
+    },
+    {
+      "id": "BROWSER-005",
+      "viewport": "768x1024",
+      "status": "PASS",
+      "detail": "w=62.5 r1=8 r2=7 t2=warmup",
+      "assertions": [
+        "draft values preserved after tab nav"
+      ]
+    },
+    {
+      "id": "BROWSER-006",
+      "viewport": "768x1024",
+      "status": "PASS",
+      "detail": "reload=40 reopen=40 hist=true",
+      "assertions": [
+        "reload recovery",
+        "reopen recovery",
+        "history preserved"
+      ]
+    },
+    {
+      "id": "BROWSER-007",
+      "viewport": "768x1024",
+      "status": "PASS",
+      "detail": "t1=85 t2=115 t3=112 visible=true gone=true",
+      "assertions": [
+        "countdown",
+        "+30s",
+        "reload restore",
+        "skip"
+      ]
+    },
+    {
+      "id": "BROWSER-008",
+      "viewport": "768x1024",
+      "status": "PASS",
+      "detail": "sessions=1 draftGone=true finishVisible=false",
+      "assertions": [
+        "saved once",
+        "draft cleared",
+        "no double submit"
+      ]
+    },
+    {
+      "id": "BROWSER-009",
+      "viewport": "768x1024",
+      "status": "PASS",
+      "detail": "placeholder=110.2 input=110.2 savedKg=49.99",
+      "assertions": [
+        "lb display",
+        "canonical kg saved"
+      ]
+    },
+    {
+      "id": "BROWSER-010",
+      "viewport": "768x1024",
+      "status": "PASS",
+      "detail": "restore=true badPreserved=true",
+      "assertions": [
+        "export/import roundtrip",
+        "invalid backup rejected"
+      ]
+    },
+    {
+      "id": "BROWSER-011",
+      "viewport": "768x1024",
+      "status": "PASS",
+      "detail": "localDates=true",
+      "assertions": [
+        "IST local dates in export"
+      ]
+    },
+    {
+      "id": "BROWSER-012",
+      "viewport": "768x1024",
+      "status": "PASS",
+      "detail": "controlled=true offlineLoaded=true saved=true persisted=true",
+      "assertions": [
+        "offline reload",
+        "offline save",
+        "persisted"
+      ]
+    },
+    {
+      "id": "BROWSER-001",
+      "viewport": "1366x768",
+      "status": "PASS",
+      "detail": "loaded, 5 tabs navigable, no overflow",
+      "assertions": [
+        "renders",
+        "5 tabs",
+        "no overflow"
+      ]
+    },
+    {
+      "id": "BROWSER-002",
+      "viewport": "1366x768",
+      "status": "PASS",
+      "detail": "plan saved 15 exercises persisted",
+      "assertions": [
+        "plan saved",
+        "equipment respected",
+        "persisted"
+      ]
+    },
+    {
+      "id": "BROWSER-003",
+      "viewport": "1366x768",
+      "status": "PASS",
+      "detail": "blocked with feedback",
+      "assertions": [
+        "restricted equipment",
+        "no unsafe fallback"
+      ]
+    },
+    {
+      "id": "BROWSER-004",
+      "viewport": "1366x768",
+      "status": "PASS",
+      "detail": "empty=0 frac=0 warmup=0 error=true",
+      "assertions": [
+        "empty blocked",
+        "fractional blocked",
+        "warmup-only blocked"
+      ]
+    },
+    {
+      "id": "BROWSER-005",
+      "viewport": "1366x768",
+      "status": "PASS",
+      "detail": "w=62.5 r1=8 r2=7 t2=warmup",
+      "assertions": [
+        "draft values preserved after tab nav"
+      ]
+    },
+    {
+      "id": "BROWSER-006",
+      "viewport": "1366x768",
+      "status": "PASS",
+      "detail": "reload=40 reopen=40 hist=true",
+      "assertions": [
+        "reload recovery",
+        "reopen recovery",
+        "history preserved"
+      ]
+    },
+    {
+      "id": "BROWSER-007",
+      "viewport": "1366x768",
+      "status": "PASS",
+      "detail": "t1=85 t2=115 t3=111 visible=true gone=true",
+      "assertions": [
+        "countdown",
+        "+30s",
+        "reload restore",
+        "skip"
+      ]
+    },
+    {
+      "id": "BROWSER-008",
+      "viewport": "1366x768",
+      "status": "PASS",
+      "detail": "sessions=1 draftGone=true finishVisible=false",
+      "assertions": [
+        "saved once",
+        "draft cleared",
+        "no double submit"
+      ]
+    },
+    {
+      "id": "BROWSER-009",
+      "viewport": "1366x768",
+      "status": "PASS",
+      "detail": "placeholder=110.2 input=110.2 savedKg=49.99",
+      "assertions": [
+        "lb display",
+        "canonical kg saved"
+      ]
+    },
+    {
+      "id": "BROWSER-010",
+      "viewport": "1366x768",
+      "status": "PASS",
+      "detail": "restore=true badPreserved=true",
+      "assertions": [
+        "export/import roundtrip",
+        "invalid backup rejected"
+      ]
+    },
+    {
+      "id": "BROWSER-011",
+      "viewport": "1366x768",
+      "status": "PASS",
+      "detail": "localDates=true",
+      "assertions": [
+        "IST local dates in export"
+      ]
+    },
+    {
+      "id": "BROWSER-012",
+      "viewport": "1366x768",
+      "status": "PASS",
+      "detail": "controlled=true offlineLoaded=true saved=true persisted=true",
+      "assertions": [
+        "offline reload",
+        "offline save",
+        "persisted"
+      ]
+    }
+  ]
+}

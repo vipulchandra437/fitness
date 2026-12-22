@@ -1,0 +1,52 @@
+{
+  "total": 9,
+  "pass": 9,
+  "fail": 0,
+  "results": [
+    {
+      "id": "OFFLINE-M1-RELOAD",
+      "status": "PASS",
+      "detail": "sw={\"controlled\":true,\"active\":true,\"scope\":\"http://127.0.0.1:4182/\"} loaded=true"
+    },
+    {
+      "id": "OFFLINE-M1-TABS",
+      "status": "PASS",
+      "detail": "all tabs navigable offline=true"
+    },
+    {
+      "id": "OFFLINE-M1-SAVE",
+      "status": "PASS",
+      "detail": "saved offline=true"
+    },
+    {
+      "id": "OFFLINE-M1-PERSIST",
+      "status": "PASS",
+      "detail": "persisted after offline reload=true"
+    },
+    {
+      "id": "OFFLINE-M2-SERVER-DOWN",
+      "status": "PASS",
+      "detail": "server unavailable confirmed=true"
+    },
+    {
+      "id": "OFFLINE-M2-RELOAD",
+      "status": "PASS",
+      "detail": "sw={\"controlled\":true,\"active\":true} loaded=true"
+    },
+    {
+      "id": "OFFLINE-M2-TABS",
+      "status": "PASS",
+      "detail": "all tabs navigable server-down=true"
+    },
+    {
+      "id": "OFFLINE-M2-SAVE",
+      "status": "PASS",
+      "detail": "saved server-down=true"
+    },
+    {
+      "id": "OFFLINE-M2-PERSIST",
+      "status": "PASS",
+      "detail": "persisted after server-down reload=true"
+    }
+  ]
+}

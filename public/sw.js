@@ -4,7 +4,7 @@ const PRECACHE = ["/", "/favicon.svg"];
 self.addEventListener("install", (event) => {
   event.waitUntil((async () => {
     const cache = await caches.open(CACHE);
-    await Promise.allSettled(PRECACHE.map((url) => cache.add(url).catch(() => {})));
+    await Promise.all(PRECACHE.map((url) => cache.add(url)));
     await self.skipWaiting();
   })());
 });

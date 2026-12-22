@@ -1,0 +1,47 @@
+{
+  "total": 8,
+  "pass": 8,
+  "fail": 0,
+  "results": [
+    {
+      "id": "MULTITAB-001",
+      "status": "PASS",
+      "detail": "tabB sees sessions=1 (expected 1)"
+    },
+    {
+      "id": "MULTITAB-002",
+      "status": "PASS",
+      "detail": "after delete reload: A=0 B=0 (expected 0/0)"
+    },
+    {
+      "id": "MULTITAB-003",
+      "status": "PASS",
+      "detail": "sessions=1 uniqueIds=1"
+    },
+    {
+      "id": "MULTITAB-004",
+      "status": "PASS",
+      "detail": "draftAfterDiscard=null"
+    },
+    {
+      "id": "MULTITAB-005",
+      "status": "PASS",
+      "detail": "draftPresentAfterConflict=true (conservative merge preserved local/known draft)"
+    },
+    {
+      "id": "MULTITAB-006",
+      "status": "PASS",
+      "detail": "sessionsAfterCrossTab=1 (workout saved in B visible in A)"
+    },
+    {
+      "id": "MULTITAB-007",
+      "status": "PASS",
+      "detail": "sessionsAfterRestoreReload=0 (expected 0)"
+    },
+    {
+      "id": "MULTITAB-008",
+      "status": "PASS",
+      "detail": "pageErrors=0 stable=true"
+    }
+  ]
+}

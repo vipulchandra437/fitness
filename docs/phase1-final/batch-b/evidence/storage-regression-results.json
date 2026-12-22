@@ -1,0 +1,42 @@
+{
+  "total": 7,
+  "pass": 7,
+  "fail": 0,
+  "results": [
+    {
+      "id": "STORAGE-A",
+      "status": "PASS",
+      "detail": "notice=true appRendered=true"
+    },
+    {
+      "id": "STORAGE-B",
+      "status": "PASS",
+      "detail": "notice=true draftStillThere=true historyPreserved=true"
+    },
+    {
+      "id": "STORAGE-C",
+      "status": "PASS",
+      "detail": "stuck=false notice=true resetBtn=true"
+    },
+    {
+      "id": "STORAGE-D",
+      "status": "PASS",
+      "detail": "loaded=true hasSession=true"
+    },
+    {
+      "id": "STORAGE-E",
+      "status": "PASS",
+      "detail": "originalStillThere=true"
+    },
+    {
+      "id": "STORAGE-F",
+      "status": "PASS",
+      "detail": "savedCount=1"
+    },
+    {
+      "id": "STORAGE-G",
+      "status": "PASS",
+      "detail": "tab2SawSessions=1"
+    }
+  ]
+}
