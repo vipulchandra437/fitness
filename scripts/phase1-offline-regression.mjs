@@ -72,7 +72,9 @@ async function main(){
   writeFileSync(path.join(ROOT,'docs/phase1.2/offline-results.json'), JSON.stringify(summary,null,2));
   console.log('SUMMARY '+JSON.stringify({total:summary.total,pass:summary.pass,fail:summary.fail}));
   if(summary.fail>0) process.exit(1);
+  process.exit(0);
 }
 main().catch(e=>{ console.error(e); process.exit(1); });
+
 
 
