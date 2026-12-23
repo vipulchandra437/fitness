@@ -516,35 +516,97 @@ function Train({
       </button>
 
       {pendingStart && (
-        <div className="fixed inset-0 z-40 flex items-center justify-center bg-bg/75 px-6" role="dialog" aria-label="Unfinished workout">
-          <div className="w-full max-w-sm rounded-3xl bg-surface p-5">
-            <h2 className="text-lg font-semibold">Unfinished workout</h2>
-            <p className="mt-2 text-sm text-muted">
-              You already have an unfinished workout in progress. Resume it or discard it before starting a new one.
-            </p>
-            <div className="mt-4 flex gap-2">
-              <button
-                type="button"
-                className="h-11 flex-1 rounded-xl bg-primary text-primary-fg"
-                onClick={() => setPendingStart(null)}
-              >
-                Resume current
-              </button>
-              <button
-                type="button"
-                className="h-11 flex-1 rounded-xl bg-surface-2"
-                onClick={() => {
-                  clearDraft();
-                  startDraft(makeDraft(pendingStart.title, pendingStart.cardio, pendingStart.entries, useStore.getState().settings.unit));
-                  setPendingStart(null);
-                }}
-              >
-                Discard & start new
-              </button>
-            </div>
-          </div>
-        </div>
+        <UnfinishedWorkoutDialog
+          onResume={() => setPendingStart(null)}
+          onDiscard={() => {
+            clearDraft();
+            startDraft(makeDraft(pendingStart.title, pendingStart.cardio, pendingStart.entries, useStore.getState().settings.unit));
+            setPendingStart(null);
+          }}
+        />
       )}
+    </div>
+  );
+}
+
+function ExerciseDetailDialog({ exercise, onClose }: { exercise: { name: string; primary: string; secondary: string[]; cue: string; difficulty: string; equipment: string; goals: string[] }; onClose: () => void }) {
+  const ref = useDialogA11y(true, onClose);
+  return (
+    <div className="fixed inset-0 z-40 flex items-end justify-center bg-bg/70" role="dialog" aria-modal="true" aria-label={exercise.name}>
+      <div ref={ref} tabIndex={-1} className="w-full max-w-md rounded-t-3xl bg-surface p-5">
+        <h2 className="text-lg font-semibold">{exercise.name}</h2>
+        <p className="mt-1 text-sm text-muted">{exercise.primary}{exercise.secondary.length ? ` Â· also ${exercise.secondary.join(", ")}` : ""}</p>
+        <p className="mt-3 text-sm text-pretty">{exercise.cue}</p>
+        <p className="mt-2 text-xs text-muted">{exercise.difficulty} Â· {exercise.equipment} Â· {exercise.goals.join(", ")}</p>
+        <button type="button" className="mt-4 h-11 w-full rounded-xl bg-primary text-primary-fg" onClick={onClose}>Close</button>
+      </div>
+    </div>
+  );
+}
+
+function SwapDialog({ currentId, planGear, level, goal, onClose, onPick }: { currentId: string; planGear: Equipment[]; level?: string; goal?: string; onClose: () => void; onPick: (id: string) => void }) {
+  const ref = useDialogA11y(true, onClose);
+  return (
+    <div className="fixed inset-0 z-40 flex items-end justify-center bg-bg/70" role="dialog" aria-modal="true" aria-label="Swap exercise">
+      <div ref={ref} tabIndex={-1} className="max-h-[70dvh] w-full max-w-md overflow-auto rounded-t-3xl bg-surface p-4">
+        <div className="mb-2 flex items-center justify-between">
+          <h2 className="font-medium">Same muscle group</h2>
+          <button type="button" className="h-11 rounded-xl px-3" onClick={onClose}>Close</button>
+        </div>
+        <ul className="space-y-2">
+          {alternatives(currentId, planGear, level as any, goal as any).map((alt) => (
+            <li key={alt.id}>
+              <button type="button" className="h-12 w-full rounded-xl bg-surface-2 px-3 text-left text-sm" onClick={() => onPick(alt.id)}>
+                {alt.name}
+                <span className="ml-2 text-muted">{alt.equipment}</span>
+              </button>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  );
+}
+
+function RestTimerDialog({ remaining, onAdd30, onSkip }: { remaining: number; onAdd30: () => void; onSkip: () => void }) {
+  const ref = useDialogA11y(true, onSkip);
+  return (
+    <div className="fixed inset-0 z-40 flex items-center justify-center bg-bg/80 px-6" role="dialog" aria-modal="true" aria-label="Rest timer">
+      <div ref={ref} tabIndex={-1} className="w-full max-w-xs rounded-3xl bg-surface p-6 text-center">
+        <p className="text-sm text-muted">Rest</p>
+        <p className="num text-6xl" aria-live="off">{remaining}</p>
+        <p className="sr-only" aria-live="polite">{remaining === 10 ? "10 seconds remaining" : remaining === 0 ? "Rest complete" : ""}</p>
+        <div className="mt-4 flex gap-2">
+          <button type="button" className="h-11 flex-1 rounded-xl bg-surface-2" onClick={onAdd30}>
+            +30s
+          </button>
+          <button type="button" className="h-11 flex-1 rounded-xl bg-primary text-primary-fg" onClick={onSkip}>
+            Skip
+          </button>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function UnfinishedWorkoutDialog({ onResume, onDiscard }: { onResume: () => void; onDiscard: () => void }) {
+  const ref = useDialogA11y(true, onResume);
+  return (
+    <div className="fixed inset-0 z-40 flex items-center justify-center bg-bg/75 px-6" role="dialog" aria-modal="true" aria-label="Unfinished workout">
+      <div ref={ref} tabIndex={-1} className="w-full max-w-sm rounded-3xl bg-surface p-5">
+        <h2 className="text-lg font-semibold">Unfinished workout</h2>
+        <p className="mt-2 text-sm text-muted">
+          You already have an unfinished workout in progress. Resume it or discard it before starting a new one.
+        </p>
+        <div className="mt-4 flex gap-2">
+          <button type="button" className="h-11 flex-1 rounded-xl bg-primary text-primary-fg" onClick={onResume}>
+            Resume current
+          </button>
+          <button type="button" className="h-11 flex-1 rounded-xl bg-surface-2" onClick={onDiscard}>
+            Discard &amp; start new
+          </button>
+        </div>
+      </div>
     </div>
   );
 }
@@ -980,48 +1042,25 @@ function Logger({
       </button>
 
       {restRemaining > 0 && (
-        <div className="fixed inset-0 z-40 flex items-center justify-center bg-bg/80 px-6" role="dialog" aria-label="Rest timer">
-          <div className="w-full max-w-xs rounded-3xl bg-surface p-6 text-center">
-            <p className="text-sm text-muted">Rest</p>
-            <p className="num text-6xl">{restRemaining}</p>
-            <div className="mt-4 flex gap-2">
-              <button type="button" className="h-11 flex-1 rounded-xl bg-surface-2" onClick={() => adjustRest(30)}>
-                +30s
-              </button>
-              <button type="button" className="h-11 flex-1 rounded-xl bg-primary text-primary-fg" onClick={stopRest}>
-                Skip
-              </button>
-            </div>
-          </div>
-        </div>
+        <RestTimerDialog
+          remaining={restRemaining}
+          onAdd30={() => adjustRest(30)}
+          onSkip={stopRest}
+        />
       )}
 
       {swapFor && (
-        <div className="fixed inset-0 z-40 flex items-end justify-center bg-bg/70" role="dialog" aria-label="Swap exercise">
-          <div className="max-h-[70dvh] w-full max-w-md overflow-auto rounded-t-3xl bg-surface p-4">
-            <div className="mb-2 flex items-center justify-between">
-              <h2 className="font-medium">Same muscle group</h2>
-              <button type="button" onClick={() => setSwapFor(null)}>Close</button>
-            </div>
-            <ul className="space-y-2">
-              {alternatives(swapFor, planGear, level, goal).map((alt) => (
-                <li key={alt.id}>
-                  <button
-                    type="button"
-                    className="h-12 w-full rounded-xl bg-surface-2 px-3 text-left text-sm"
-                    onClick={() => {
-                      setEntries(draft.entries.map((row) => (row.exerciseId === swapFor ? seedEntry(alt.id, sessions, unit) : row)));
-                      setSwapFor(null);
-                    }}
-                  >
-                    {alt.name}
-                    <span className="ml-2 text-muted">{alt.equipment}</span>
-                  </button>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </div>
+        <SwapDialog
+          currentId={swapFor}
+          planGear={planGear}
+          level={level}
+          goal={goal}
+          onClose={() => setSwapFor(null)}
+          onPick={(altId) => {
+            setEntries(draft.entries.map((row) => (row.exerciseId === swapFor ? seedEntry(altId, sessions, unit) : row)));
+            setSwapFor(null);
+          }}
+        />
       )}
     </div>
   );
@@ -1094,7 +1133,7 @@ function Progress({ notify }: { notify: (m: string) => void }) {
       </form>
       {error && <p role="alert" className="text-sm text-warn">{error}</p>}
       {chart.length >= 2 ? (
-        <div className="h-48 rounded-2xl border border-border bg-surface p-2">
+        <div className="h-48 rounded-2xl border border-border bg-surface p-2" role="img" aria-label={`Body weight trend chart. Latest ${chart[chart.length - 1]?.weight ?? ""} ${unit}, 7-day average ${chart[chart.length - 1]?.avg ?? ""} ${unit}.`}>
           <ResponsiveContainer width="100%" height="100%">
             <AreaChart data={chart}>
               <XAxis dataKey="date" stroke="#a89b8c" fontSize={11} tickLine={false} axisLine={false} />
@@ -1104,6 +1143,7 @@ function Progress({ notify }: { notify: (m: string) => void }) {
               <Area type="monotone" dataKey="weight" stroke="#6fbf8a" fill="transparent" name="Weight" />
             </AreaChart>
           </ResponsiveContainer>
+          <p className="sr-only">Trend data: {chart.slice(-5).map((p) => `${p.date} weight ${p.weight} ${unit}, avg ${p.avg} ${unit}`).join(". ")}.</p>
         </div>
       ) : (
         <p className="text-sm text-muted">Log two weights to see the trend. The line uses a 7-day average.</p>
@@ -1115,7 +1155,7 @@ function Progress({ notify }: { notify: (m: string) => void }) {
               {dayKey(m.date)} · {displayWeight(m.weightKg, unit)} {unit}
               {m.bodyFat != null ? ` · ${m.bodyFat}%` : ""}
             </span>
-            <button type="button" className="text-muted" onClick={() => useStore.getState().removeMeasurement(m.id)}>Delete</button>
+            <button type="button" aria-label={`Delete measurement from ${dayKey(m.date)}`} className="min-h-10 rounded-lg px-2 text-muted" onClick={() => useStore.getState().removeMeasurement(m.id)}>Delete</button>
           </li>
         ))}
       </ul>
@@ -1166,24 +1206,14 @@ function LibraryView() {
         ))}
       </ul>
       {list.length === 0 && <p className="text-sm text-muted">No matches. Try another filter.</p>}
-      {current && (
-        <div className="fixed inset-0 z-40 flex items-end justify-center bg-bg/70" role="dialog" aria-label={current.name}>
-          <div className="w-full max-w-md rounded-t-3xl bg-surface p-5">
-            <h2 className="text-lg font-semibold">{current.name}</h2>
-            <p className="mt-1 text-sm text-muted">{current.primary}{current.secondary.length ? ` · also ${current.secondary.join(", ")}` : ""}</p>
-            <p className="mt-3 text-sm text-pretty">{current.cue}</p>
-            <p className="mt-2 text-xs text-muted">{current.difficulty} · {current.equipment} · {current.goals.join(", ")}</p>
-            <button type="button" className="mt-4 h-11 w-full rounded-xl bg-primary text-primary-fg" onClick={() => setOpen(null)}>Close</button>
-          </div>
-        </div>
-      )}
+      {current && <ExerciseDetailDialog exercise={current} onClose={() => setOpen(null)} />}
     </div>
   );
 }
 
 function Filter({ label, on, onClick }: { label: string; on: boolean; onClick: () => void }) {
   return (
-    <button type="button" onClick={onClick} className={cn("h-9 shrink-0 rounded-full px-3 text-xs capitalize", chip(on))}>
+    <button type="button" aria-pressed={on} onClick={onClick} className={cn("min-h-10 shrink-0 rounded-full px-3 text-xs capitalize", chip(on))}>
       {label}
     </button>
   );
@@ -1343,11 +1373,47 @@ const ALL_BADGE_HINTS = [
   { id: "return", name: "Comeback", detail: "Train again after a week away." },
 ];
 
+function useDialogA11y(open: boolean, onClose?: () => void) {
+  const ref = useRef<HTMLDivElement | null>(null);
+  const onCloseRef = useRef(onClose);
+  onCloseRef.current = onClose;
+  useEffect(() => {
+    if (!open) return;
+    const el = ref.current;
+    const prev = document.activeElement as HTMLElement | null;
+    const focusable = () =>
+      Array.from(
+        el?.querySelectorAll<HTMLElement>("button,[href],input,select,textarea,[tabindex]:not([tabindex=\"-1\"])") ?? [],
+      ).filter((n) => !n.hasAttribute("disabled") && n.getAttribute("aria-hidden") !== "true");
+    (focusable()[0] ?? el)?.focus?.();
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        if (onCloseRef.current) { e.preventDefault(); e.stopPropagation(); onCloseRef.current(); }
+      }
+      if (e.key === "Tab") {
+        const nodes = focusable();
+        if (nodes.length === 0) { e.preventDefault(); (el as HTMLElement | null)?.focus?.(); return; }
+        const first = nodes[0];
+        const last = nodes[nodes.length - 1];
+        if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+        else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+      }
+    };
+    document.addEventListener("keydown", onKey);
+    return () => {
+      document.removeEventListener("keydown", onKey);
+      prev?.focus?.();
+    };
+  }, [open]);
+  return ref;
+}
+
 function BadgeModal({ ids, onClose }: { ids: string[]; onClose: () => void }) {
   const names = earnedBadges(useStore.getState()).filter((b) => ids.includes(b.id));
+  const ref = useDialogA11y(true, onClose);
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-bg/75 px-6" role="dialog" aria-label="Badge unlocked">
-      <div className="w-full max-w-sm rounded-3xl bg-surface p-6 text-center">
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-bg/75 px-6" role="dialog" aria-modal="true" aria-label="Badge unlocked">
+      <div ref={ref} tabIndex={-1} className="w-full max-w-sm rounded-3xl bg-surface p-6 text-center">
         <p className="text-sm text-primary">Unlocked</p>
         <ul className="mt-2 space-y-2">
           {names.map((b) => (

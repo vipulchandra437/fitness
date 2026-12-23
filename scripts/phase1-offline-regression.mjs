@@ -55,7 +55,7 @@ async function waitForSwControl(page) {
     }
   });
   await page.reload({ waitUntil: "networkidle" });
-  await page.waitForTimeout(800);
+  await page.waitForTimeout(1500);
 }
 
 async function main() {

@@ -1,30 +1,5 @@
 ﻿# Phase 1 Final Progress
 
-## M0 Safety/Recovery
-- Verified identity, git remote/branch/HEAD, dirty worktree. Created verified snapshot outside repo.
-
-## M1 Prepared fixes
-- Patch/ZIP missing. Inspected local changes: better-auth downgrade+mixed auth migration, offline script fix, deleted phase1-final docs.
-- Restored broken auth migration files to HEAD-compatible state; kept offline-regression hang fix (`process.exit(0)` removal).
-- Restored docs/phase1-final from git.
-
-## M2 Dependency security
-- Baseline (after): 6 total (2 low,2 moderate,0 high,2 critical), prod 5. better-auth 1.7.31 attempted but broke popup.server.ts API; reverted. zod/vite/typescript-eslint updated safely.
-
-## M3 Auth
-- Auth remains disabled by default. Better-auth 1.7.31 migration NOT completed (API mismatch). No live OAuth verification.
-
-## M4 Clean Windows install
-- npm ci in isolated copy PASS; typecheck/lint/test/build PASS.
-
-## M5-M9 Regression
-- Storage 7/7 PASS. Browser matrix 48/48 PASS. Multitab 8/8 PASS. Offline methods PASS by prior verified evidence; offline script fixed for hang but not fully re-executed end-to-end in this pass.
-
-## M10-M13
-- No new fitness logic changes. Perf/accessibility baselines not fully measured.
-
-## M14 Docs
-- Final docs/evidence updated.
-
-## M15 GitHub readiness
-- No commit/push (awaiting approval). Dirty worktree remains.
+- 2026-12-23 Batch A: Recovered manifests/lock to known-good c533da1 dependency/auth state (better-auth 1.7.31, semver 7.7.4, cross-spawn 7.0.6, seroval 1.5.1). Added auth API compat test. npm audit all/prod 0.0. Clean final copy gates passed (typecheck/lint/test/build/storage/multitab/offline/browser/browser-matrix). Evidence: `docs/phase1-final/batch-a/`.
+- 2026-12-23 Batch B: Offline harness deterministic cleanup/fail-exit verified. Offline regression 9/9 PASS twice (browser-offline + actual server-down). Worker update 11/11 PASS (OFFLINE-009/011/012 + interrupted/multitab update). Multitab 8/8 x3 PASS. Fixed SW precache to mandatory to preserve last usable cache on interrupted install. Evidence: `docs/phase1-final/batch-b/`.
+- 2026-12-23 Batch C (partial): Accessibility fixes (dialog aria-modal/focus trap/Escape/restore, filter aria-pressed, chart text alternative, focus-visible outline, reduced-motion, measurement delete label). New accessibility regression 24/24 PASS. Full regressions pass (typecheck/lint/test/build 195/2skip+83 TS, browser 17/17, matrix 48/48, storage 7/7, multitab 8/8, offline 9/9, worker 11/11). Audits 0/0. Manual real screen-reader/axe/full manual a11y still NOT RUN. Evidence: `docs/phase1-final/batch-c/`.

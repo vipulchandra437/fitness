@@ -62,7 +62,7 @@
       "id": "BROWSER-007",
       "viewport": "390x844",
       "status": "PASS",
-      "detail": "t1=85 t2=115 afterReload=112 skippedGone=true"
+      "detail": "t1=85 t2=115 afterReload=111 skippedGone=true"
     },
     {
       "id": "BROWSER-008",

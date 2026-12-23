@@ -20,7 +20,7 @@
 | G16 Fitness calculations verified | PASS | consistency/fitness tests pass |
 | G17 Dependency audit completed | PASS | batch-a audit evidence |
 | G18 Zero unresolved critical/high vulnerabilities | PASS | npm audit all/prod = 0 |
-| G19 Accessibility baseline completed | FAIL | not completed |
+| G19 Accessibility baseline completed | PARTIAL | Batch C: 24/24 automated a11y scenarios pass; modal/focus/aria/contrast/reduced-motion fixes landed. Real screen-reader, axe-core scan, full manual a11y NOT RUN. See docs/phase1-final/batch-c/ |
 | G20 Performance baseline completed | FAIL | not completed |
 | G21 No confirmed unresolved P0/P1 application defects | PASS | no confirmed P0/P1; prior better-auth P1 resolved by Batch A |
 | G22 Documentation completed | PASS | docs/phase1-final + docs/phase1-final/batch-a |
@@ -29,4 +29,4 @@
 | G25 Physical mobile device verification | NOT RUN | manual |
 | G26 Live OAuth verification if enabled | NOT APPLICABLE / NOT RUN | auth disabled by default; synthetic API compat verified only |
 | G27 Approved GitHub commit and push | NOT RUN | awaiting explicit approval |
-| G28 Public deployment readiness | FAIL | G15/G19/G20/G25/G26 not complete |
+| G28 Public deployment readiness | FAIL | G19 partial only; G20/G25/G26 not complete |

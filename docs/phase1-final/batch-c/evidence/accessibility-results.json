@@ -1,0 +1,129 @@
+{
+  "total": 24,
+  "pass": 24,
+  "fail": 0,
+  "blocked": 0,
+  "notRun": 0,
+  "results": [
+    {
+      "id": "A11Y-001",
+      "status": "PASS",
+      "detail": "Primary nav landmark present"
+    },
+    {
+      "id": "A11Y-002",
+      "status": "PASS",
+      "detail": "nav items=[{\"t\":\"Home\",\"cur\":\"page\"},{\"t\":\"Train\",\"cur\":null},{\"t\":\"Progress\",\"cur\":null},{\"t\":\"Library\",\"cur\":null},{\"t\":\"You\",\"cur\":null}]"
+    },
+    {
+      "id": "A11Y-003",
+      "status": "PASS",
+      "detail": "focus after tabs=\"Train\""
+    },
+    {
+      "id": "A11Y-004",
+      "status": "PASS",
+      "detail": "Train aria-current=page"
+    },
+    {
+      "id": "A11Y-005",
+      "status": "PASS",
+      "detail": "aria-pressed filter buttons=20"
+    },
+    {
+      "id": "A11Y-006",
+      "status": "PASS",
+      "detail": "Search exercises labeled"
+    },
+    {
+      "id": "A11Y-007",
+      "status": "PASS",
+      "detail": "visible=true aria-modal=true focusInDialog=true escapeClosed=true"
+    },
+    {
+      "id": "A11Y-008",
+      "status": "PASS",
+      "detail": "finishVisible=true addSetVisible=true"
+    },
+    {
+      "id": "A11Y-009",
+      "status": "PASS",
+      "detail": "visible=true countdownAriaLive=off escapeClosed=true"
+    },
+    {
+      "id": "A11Y-010",
+      "status": "PASS",
+      "detail": "visible=true aria-modal=true escapeClosed=true"
+    },
+    {
+      "id": "A11Y-011",
+      "status": "PASS",
+      "detail": "set input labels=[true,true,true]"
+    },
+    {
+      "id": "A11Y-012",
+      "status": "PASS",
+      "detail": "validation alert visible=true"
+    },
+    {
+      "id": "A11Y-013",
+      "status": "PASS",
+      "detail": "saved sessions=1"
+    },
+    {
+      "id": "A11Y-014",
+      "status": "PASS",
+      "detail": "weightLabel=true invalidAlert=true"
+    },
+    {
+      "id": "A11Y-015",
+      "status": "PASS",
+      "detail": "chart role=img count=1"
+    },
+    {
+      "id": "A11Y-016",
+      "status": "PASS",
+      "detail": "weeklyGoal=true restSeconds=true"
+    },
+    {
+      "id": "A11Y-017",
+      "status": "PASS",
+      "detail": "import label count=1"
+    },
+    {
+      "id": "A11Y-018",
+      "status": "PASS",
+      "detail": "focus outline={\"outlineStyle\":\"solid\",\"outlineWidth\":\"2px\",\"outlineColor\":\"rgb(227, 154, 60)\"}"
+    },
+    {
+      "id": "A11Y-019",
+      "status": "PASS",
+      "detail": "reduced-motion durations={\"anim\":\"1e-05s\",\"trans\":\"1e-05s\"}"
+    },
+    {
+      "id": "A11Y-020",
+      "status": "PASS",
+      "detail": "320px overflow={\"scrollWidth\":320,\"clientWidth\":320,\"diff\":0}"
+    },
+    {
+      "id": "A11Y-021",
+      "status": "PASS",
+      "detail": "390px diff=0"
+    },
+    {
+      "id": "A11Y-022",
+      "status": "PASS",
+      "detail": "768px diff=0"
+    },
+    {
+      "id": "A11Y-023",
+      "status": "PASS",
+      "detail": "zoomed diff=0"
+    },
+    {
+      "id": "A11Y-024",
+      "status": "PASS",
+      "detail": "all token pairs >= 4.5:1"
+    }
+  ]
+}
